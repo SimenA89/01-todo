@@ -1,0 +1,13 @@
+[project]
+name = "todo-app"
+version = "0.1.0"
+description = "A Django TODO application"
+requires-python = ">=3.10"
+dependencies = [
+    "django>=5.0,<6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+

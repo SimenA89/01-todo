@@ -1,0 +1,56 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}TODO Liste{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Mine TODOs</h1>
+    <a href="{% url 'todos:todo_create' %}" class="btn btn-primary">+ Ny TODO</a>
+</div>
+
+{% if todos %}
+    <div class="row">
+        {% for todo in todos %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card todo-card {% if todo.is_overdue %}overdue{% endif %} {% if todo.resolved %}resolved{% endif %}">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {% if todo.resolved %}
+                                <span class="badge bg-success">✓ Løst</span>
+                            {% elif todo.is_overdue %}
+                                <span class="badge bg-danger">⚠ Forfalt</span>
+                            {% endif %}
+                            {{ todo.title }}
+                        </h5>
+                        {% if todo.description %}
+                            <p class="card-text">{{ todo.description|truncatewords:20 }}</p>
+                        {% endif %}
+                        {% if todo.due_date %}
+                            <p class="text-muted small">
+                                <strong>Forfallsdato:</strong> {{ todo.due_date|date:"d.m.Y H:i" }}
+                            </p>
+                        {% endif %}
+                        <p class="text-muted small">
+                            Opprettet: {{ todo.created_at|date:"d.m.Y H:i" }}
+                        </p>
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'todos:todo_edit' todo.pk %}" class="btn btn-sm btn-outline-primary">Rediger</a>
+                            <a href="{% url 'todos:todo_toggle_resolved' todo.pk %}" class="btn btn-sm btn-outline-success">
+                                {% if todo.resolved %}Marker uløst{% else %}Marker løst{% endif %}
+                            </a>
+                            <a href="{% url 'todos:todo_delete' todo.pk %}" class="btn btn-sm btn-outline-danger">Slett</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <h4>Ingen TODOs ennå!</h4>
+        <p>Klikk på "Ny TODO" for å opprette din første oppgave.</p>
+    </div>
+{% endif %}
+{% endblock %}
+
+
